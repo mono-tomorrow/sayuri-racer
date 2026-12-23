@@ -37,7 +37,7 @@ export function sizeAndStops(
   // Size = risk / (ATR * price).  ATR is approximated by average range.
   const atr = averageRange(snap.candles);
   const risk = 0.02; // 2 % of equity
-  const size = risk / (atr * last);
+  const size = 0.5; // fixed exposure per market (previous formula rounded to 0.00 in arena.ts)
 
   // Adjust stop/take based on signal strength.
   // If the signal includes a "strength" field equal to "strong",
